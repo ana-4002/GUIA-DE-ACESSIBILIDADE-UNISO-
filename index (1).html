@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Acessibilidade da UNISO</title>
+<meta name="description" content="Guia de Acessibilidade da Universidade de Sorocaba com leitor de voz integrado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <p class="inst">Universidade de Sorocaba — Curso de Terapia Ocupacional</p>
+  <h1>Guia de Acessibilidade da UNISO</h1>
+</header>
+
+<section id="retomar" class="aviso" hidden aria-labelledby="retomar-t">
+  <h2 id="retomar-t">Continuar de onde parou?</h2>
+  <p id="retomar-txt"></p>
+  <div class="botoes">
+    <button type="button" id="b-continuar">Continuar de onde parei</button>
+    <button type="button" id="b-recomecar" class="sec">Recomeçar do início</button>
+  </div>
+</section>
+
+<p id="sem-voz" class="aviso" role="alert" hidden>Este navegador não oferece leitura em voz alta. Todo o conteúdo continua disponível como texto e pode ser lido pelo seu leitor de tela (NVDA, TalkBack ou VoiceOver).</p>
+
+<section id="painel" aria-labelledby="painel-t">
+  <h2 id="painel-t" class="sr">Controles de leitura</h2>
+  <p id="progresso"></p>
+  <div class="botoes">
+    <button type="button" id="b-iniciar" aria-keyshortcuts="Alt+Shift+I">Iniciar leitura</button>
+    <button type="button" id="b-pausar" aria-keyshortcuts="Alt+Shift+P">Pausar leitura</button>
+    <button type="button" id="b-retomar" aria-keyshortcuts="Alt+Shift+R">Retomar leitura</button>
+    <button type="button" id="b-voltar" aria-keyshortcuts="Alt+Shift+V">Voltar trecho</button>
+    <button type="button" id="b-avancar" aria-keyshortcuts="Alt+Shift+A">Avançar trecho</button>
+    <button type="button" id="b-repetir" aria-keyshortcuts="Alt+Shift+E">Repetir trecho</button>
+    <button type="button" id="b-indice" class="sec" aria-keyshortcuts="Alt+Shift+S">Índice</button>
+    <button type="button" id="b-ajuda" class="sec" aria-keyshortcuts="Alt+Shift+U">Como utilizar o leitor</button>
+  </div>
+  <details>
+    <summary>Configurações de acessibilidade</summary>
+    <div class="cfg">
+      <label>Velocidade da fala <input type="range" id="c-rate" min="0.5" max="2" step="0.1"> <output id="o-rate"></output></label>
+      <label>Voz <select id="c-voz"></select></label>
+      <label>Volume <input type="range" id="c-vol" min="0" max="1" step="0.1"> <output id="o-vol"></output></label>
+      <div class="linha" role="group" aria-labelledby="fonte-t"><span id="fonte-t">Tamanho da fonte: <output id="o-fonte"></output></span>
+        <button type="button" id="f-menos" class="sec">Diminuir fonte</button>
+        <button type="button" id="f-mais" class="sec">Aumentar fonte</button></div>
+      <label>Tema <select id="c-tema"><option value="claro">Claro</option><option value="escuro">Escuro</option><option value="contraste">Alto contraste</option></select></label>
+    </div>
+  </details>
+  <p id="status" role="status"></p>
+</section>
+
+<div class="layout">
+  <nav id="indice" aria-labelledby="indice-t" tabindex="-1">
+    <h2 id="indice-t">Índice</h2>
+    <ol id="indice-lista"></ol>
+  </nav>
+  <main id="conteudo" tabindex="-1"></main>
+</div>
+
+<dialog id="ajuda" aria-labelledby="ajuda-t">
+  <div id="ajuda-texto">
+    <h2 id="ajuda-t">Como utilizar o leitor</h2>
+    <p>Este site lê o Guia em voz alta, um trecho por vez. A leitura nunca começa sozinha e não passa sozinha para o próximo trecho: você decide quando continuar.</p>
+    <ul>
+      <li>Iniciar leitura, atalho Alt, Shift e I: lê o trecho atual desde o começo. Para escolher outro trecho, clique nele ou use o índice.</li>
+      <li>Pausar leitura, Alt, Shift e P. Retomar leitura, Alt, Shift e R: a leitura continua da palavra em que parou.</li>
+      <li>Avançar trecho, Alt, Shift e A. Voltar trecho, Alt, Shift e V: mudam de trecho e aguardam você iniciar a leitura.</li>
+      <li>Repetir trecho, Alt, Shift e E: lê o trecho atual de novo, desde o começo.</li>
+      <li>Índice, Alt, Shift e S: leva à lista de capítulos e subtítulos. O item escolhido passa a ser o trecho atual.</li>
+      <li>Como utilizar o leitor, Alt, Shift e U: abre estas orientações.</li>
+      <li>Configurações de acessibilidade: velocidade da fala, voz, volume, tamanho da fonte e tema claro, escuro ou de alto contraste. Elas ficam salvas neste aparelho.</li>
+    </ul>
+    <p>Sua posição de leitura é salva automaticamente neste aparelho. Ao voltar, você pode continuar de onde parou ou recomeçar. Nenhum dado pessoal é coletado.</p>
+    <p>Se você usa NVDA, TalkBack ou VoiceOver, também pode ler o texto com seu próprio leitor de tela. Para não ouvir duas vozes ao mesmo tempo, use um de cada vez: pause o leitor do site antes de navegar com o leitor de tela.</p>
+  </div>
+  <div class="botoes">
+    <button type="button" id="b-ouvir-ajuda">Ouvir orientações</button>
+    <button type="button" id="b-fechar-ajuda" class="sec">Fechar orientações</button>
+  </div>
+</dialog>
+
+<script src="js/conteudo.js"></script>
+<script src="js/leitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+GUIA DE ACESSIBILIDADE DA UNISO — PUBLICAÇÃO
+
+Este pacote está preparado para hospedagem estática, como GitHub Pages.
+Não depende do Claude nem exige login para o visitante.
+
+PUBLICAÇÃO NO REPOSITÓRIO EXISTENTE
+1. Descompacte este arquivo ZIP.
+2. Abra a pasta guia-uniso.
+3. Envie o CONTEÚDO dessa pasta para a raiz do repositório GitHub Pages
+   (index.html, css/, js/ e este arquivo). Não envie a pasta guia-uniso
+   como uma pasta dentro do repositório, pois o index.html precisa ficar na raiz.
+4. Confirme a substituição dos arquivos antigos quando solicitado.
+5. Aguarde a atualização do GitHub Pages e abra o endereço público do site.
+
+LEITOR E RETOMADA
+- A posição de leitura é salva neste aparelho/navegador usando localStorage.
+- Se a pessoa fechar ou atualizar a página durante a leitura, o site tenta
+  recuperar o último ponto informado pelo recurso de voz do navegador.
+- A retomada depende dos eventos de posição fornecidos pelo navegador/voz.
+  Se o dispositivo não fornecer esses eventos, a retomada poderá voltar ao
+  início da frase ou do trecho, em vez da palavra exata.
+- A posição não é sincronizada entre aparelhos ou navegadores.
+- O conteúdo continua disponível como texto para leitores de tela externos.
+
+IMPORTANTE
+Antes de divulgar, teste em celular Android com TalkBack e em computador com
+NVDA, além de testar iniciar, pausar, retomar, avançar, voltar e atualizar a página.
+A voz integrada do navegador e um leitor de tela externo podem falar ao mesmo
+tempo; use um de cada vez.
